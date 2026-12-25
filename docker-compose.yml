@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:////data/equipment.db
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-in-production}
+    volumes: [data:/data]
+  frontend:
+    build: ./frontend
+    ports: ["${FRONTEND_PORT:-8081}:80"]
+    depends_on: [backend]
+volumes:
+  data:
